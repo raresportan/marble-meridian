@@ -1,5 +1,7 @@
 # Lacuna
 
+![Lacuna gameplay screenshot](First-Light.png)
+
 Open Lacuna.app on macOS. Play offline. Use the arrow keys or WASD, swipe, or click toward a direction. The sphere slides until it hits a wall, an edge or a fresh brake. Collect every floating crystal and finish a slide on the teal seal with the gold rim.
 
 The double bars stop you once. Violet portals preserve direction. A chevron turns your slide. You can play the 24 chambers in any order. Each remembers your unfinished moves and your best solution.
