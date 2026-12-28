@@ -1,0 +1,6 @@
+.DS_Store
+*.app/
+node_modules/
+/.work/
+__pycache__/
+/src/trial.js
