@@ -1,5 +1,7 @@
 # Lacuna
 
+A sliding puzzle game: send a sphere gliding until something stops it, collect every crystal and finish on the seal, over 24 chambers.
+
 ![Lacuna gameplay screenshot](First-Light.png)
 
 Open Lacuna.app on macOS. Play offline. Use the arrow keys or WASD, swipe, or click toward a direction. The sphere slides until it hits a wall, an edge or a fresh brake. Collect every floating crystal and finish a slide on the teal seal with the gold rim.
