@@ -1,0 +1,77 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 43%, #254e57, #0a1c29 72%);
+  --load-text: #fff0c8;
+}
+#game-loading .load-art {
+  position: relative;
+  width: 103px;
+  height: 48px;
+  border-bottom: 1px solid #c69b58;
+  background: linear-gradient(90deg, transparent, #eac99480, transparent) center bottom / 100% 1px no-repeat;
+}
+#game-loading .load-art i {
+  position: absolute;
+  left: 36px;
+  bottom: 8px;
+  width: 31px;
+  height: 31px;
+  border: 1px solid #efdcaa;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff8df 6%, #e8c996 25%, #9b794e 70%, #4f4538);
+  box-shadow: 0 4px 12px #112023a0;
+  animation: meridian-glide 1.65s ease-in-out infinite;
+}
+#game-loading .load-art::before,
+#game-loading .load-art::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  width: 5px;
+  height: 5px;
+  background: #e8c68a;
+  transform: rotate(45deg);
+}
+#game-loading .load-art::before { left: 0; }
+#game-loading .load-art::after { right: 0; }
+@keyframes meridian-glide {
+  0%, 100% { transform: translateX(-22px); }
+  50% { transform: translateX(22px); }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading" data-images="marble.jpg cosmos.jpg sky1.jpg sky2.jpg sky3.jpg" data-fonts="DisplayFace SmallCaps ScriptFace">
+  <div class="load-art" aria-hidden="true"><i></i></div>
+  <p role="status">Loading Marble Meridian…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>

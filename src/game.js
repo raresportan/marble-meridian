@@ -5,12 +5,23 @@ const names=['First Light','The Meridian','Third Body','Tidal Lock','Occultation
 const chapters=['The Astrarium','The Hourglass','The Looking Glass','The Maelstrom']
 const rules=[['Slide to a wall or edge.','Collect all the stars.','Stop on the seal.'],['A double bar stops you once.', 'It disappears after use.'],['Violet gates send you','through their twin.','Direction is preserved.'],['Chevrons turn you','mid-slide. Follow','their direction.']]
 const canvas=document.querySelector('#ink'),c=canvas.getContext('2d')
+const browserSaveKey='astra-games/marble-meridian/save'
+const browserPlay=location.protocol==='http:'||location.protocol==='https:'
 let data={index:0,best:[],moves:'',mute:false,tracks:[]}
-try{if(window.savedLacuna)data=JSON.parse(atob(window.savedLacuna))}catch{}
+try{
+ if(browserPlay)data=JSON.parse(localStorage.getItem(browserSaveKey))||data
+ else if(window.savedLacuna)data=JSON.parse(atob(window.savedLacuna))
+}catch{}
 function save(){
  data.tracks??=[]
  data.tracks[data.index]=data.moves
- window.webkit?.messageHandlers.save.postMessage(btoa(JSON.stringify(data)))}
+ const json=JSON.stringify(data)
+ const native=window.webkit?.messageHandlers?.save
+ if(native)native.postMessage(btoa(json))
+ else if(browserPlay){
+  try{localStorage.setItem(browserSaveKey,json)}catch{}
+ }
+}
 let audio,bus,nextNote=0,count=0
 function wake(){
  if(!audio){audio=new AudioContext();bus=audio.createGain();bus.connect(audio.destination)}
@@ -214,8 +225,8 @@ function shortcut(name,x,y,key,fn,w=166){
 function overlay(x,y){
  let a=idx(),ch=Math.floor(a/6)
  crest(65,57,31)
- text('LACUNA',196,54,34,cream,'DisplayFace',5)
- line(111,79,280,79,gold);gem(196,79,4,gold)
+ text('MARBLE MERIDIAN',250,54,27,cream,'DisplayFace',2)
+ line(118,79,382,79,gold);gem(250,79,4,gold)
  let X=W-131
  label('MOVES',X-52,39,13,amber,2)
  text(hist.length+'',X-52,71,37)

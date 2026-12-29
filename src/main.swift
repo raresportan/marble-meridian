@@ -7,7 +7,7 @@ m.addItem(item)
 item.submenu = sub
 sub.addItem(withTitle:"Full Screen",action:#selector(NSWindow.toggleFullScreen(_:)),keyEquivalent:"f").keyEquivalentModifierMask = [.control,.command]
 sub.addItem(withTitle:"Minimize",action:#selector(NSWindow.miniaturize(_:)),keyEquivalent:"m")
-sub.addItem(withTitle:"Quit Lacuna",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
+sub.addItem(withTitle:"Quit Marble Meridian",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
 app.mainMenu = m
 let frame = NSScreen.main!.visibleFrame
 let width = min(frame.width*0.94, (frame.height-38)*1.6, 1600)
@@ -31,7 +31,7 @@ config.userContentController.addUserScript(WKUserScript(source:"window.savedLacu
 config.mediaTypesRequiringUserActionForPlayback = .all
 let web = WKWebView(frame:window.contentView!.bounds,configuration:config)
 window.contentView = web
-let url = Bundle.main.url(forResource:"lacuna",withExtension:"html")!
+let url = Bundle.main.url(forResource:"meridian",withExtension:"html")!
 web.loadFileURL(url,allowingReadAccessTo:url.deletingLastPathComponent())
 window.makeKeyAndOrderFront(nil)
 window.makeFirstResponder(web)
